@@ -2,8 +2,8 @@
 bibiplanner.vercel.app
 
 **Our Creators**
-Kiaan Daxini
-Akshara Kohir
+Akshara Kohir - Founder
+Kiaan Daxini - Developer and Management
 
 
 # 📚 My School Planner
