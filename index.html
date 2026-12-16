@@ -153,6 +153,7 @@ footer { text-align:center; color:var(--muted); padding:30px 15px; font-size:13p
   nav button { padding:9px 11px; }
   main { padding:0 14px; }
   .category-layout { grid-template-columns:1fr; }
+  .logo { font-size:25px; }
 .logo { font-size:36px; }
   .tagline { font-size:11px; }
 }
@@ -273,6 +274,397 @@ footer { text-align:center; color:var(--muted); padding:30px 15px; font-size:13p
 </main>
 
 <footer>Made with ♡ · PlanBee</footer>
+
+<script>
+'use strict';
+
+const TASK_KEY = 'bibiPlansTasks_v2';
+const COLOR_KEY = 'bibiPlansColor_v2';
+
+const categories = [
+  'Homework',
+  'Tests',
+  'Projects',
+  'Clubs',
+  'Things Due',
+  'Make-Up Tests'
+];
+
+let tasks = [];
+let currentPage = 'Home';
+
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(TASK_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        return parsed.map(normalizeTask);
+      }
+    }
+
+    const old = localStorage.getItem('bibiTasks');
+    if (old) {
+      const parsed = JSON.parse(old);
+      if (Array.isArray(parsed)) {
+        const converted = parsed.map(normalizeTask);
+        localStorage.setItem(TASK_KEY, JSON.stringify(converted));
+        return converted;
+      }
+    }
+  } catch (error) {
+    console.error('Could not load saved tasks:', error);
+  }
+  return [];
+}
+
+function normalizeTask(task) {
+  const category = task.category || task.type || 'Homework';
+
+  return {
+    id: task.id || makeId(),
+    title: task.title || task.name || task.task || 'Untitled task',
+    category: categories.includes(category) ? category : 'Homework',
+    date: task.date || task.dueDate || task.due || '',
+    time: task.time || task.reminderTime || '',
+    notes: task.notes || task.description || '',
+    done: Boolean(task.done || task.completed),
+    reminded: Boolean(task.reminded)
+  };
+}
+
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
+}
+
+tasks = loadTasks();
+
+function saveTasks() {
+  try {
+    localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
+    return true;
+  } catch (error) {
+    console.error('Could not save tasks:', error);
+    alert('PlanBee could not save your task in this browser.');
+    return false;
+  }
+}
+
+function tintColor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+
+  const mix = value => Math.round(value + (255 - value) * 0.88);
+
+  return '#' + [mix(r), mix(g), mix(b)]
+    .map(value => value.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function setTheme(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) {
+    hex = '#f5c5d5';
+  }
+
+  document.documentElement.style.setProperty('--pink', hex);
+  document.documentElement.style.setProperty('--bg', tintColor(hex));
+  document.documentElement.style.setProperty('--card', '#fffdfc');
+
+  document.getElementById('customColor').value = hex;
+
+  try {
+    localStorage.setItem(COLOR_KEY, hex);
+  } catch (error) {
+    console.warn('Could not save color preference:', error);
+  }
+}
+
+document.getElementById('applyColor').addEventListener('click', () => {
+  setTheme(document.getElementById('customColor').value);
+});
+
+document.getElementById('resetColor').addEventListener('click', () => {
+  setTheme('#f5c5d5');
+});
+
+function showPage(page) {
+  currentPage = page;
+
+  document.getElementById('homePage')
+    .classList.toggle('hidden', page !== 'Home');
+
+  document.getElementById('categoryPage')
+    .classList.toggle('hidden', page === 'Home');
+
+  document.querySelectorAll('#nav button').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === page);
+  });
+
+  if (page !== 'Home') {
+    const singular =
+      page === 'Tests' || page === 'Make-Up Tests' ? 'test' :
+      page === 'Projects' ? 'project' :
+      page === 'Clubs' ? 'club' : 'task';
+
+    document.getElementById('categoryHeading').textContent = page;
+    document.getElementById('addFormHeading').textContent =
+      'Add a ' + singular + ' ✏️';
+    document.getElementById('categorySubmitButton').textContent =
+      '＋ Add ' + singular;
+    document.getElementById('categoryListHeading').textContent =
+      'Your ' + page.toLowerCase();
+  }
+
+  renderTasks();
+}
+
+document.getElementById('nav').addEventListener('click', event => {
+  const button = event.target.closest('button[data-page]');
+  if (button) showPage(button.dataset.page);
+});
+
+document.getElementById('categoryTaskForm')
+  .addEventListener('submit', event => {
+    event.preventDefault();
+
+    const titleInput = document.getElementById('categoryTaskTitle');
+    const title = titleInput.value.trim();
+
+    // Only the task name is required.
+    if (!title) {
+      titleInput.setCustomValidity('Please enter a task name.');
+      titleInput.reportValidity();
+      return;
+    }
+
+    titleInput.setCustomValidity('');
+
+    if (currentPage === 'Home') return;
+
+    const newTask = {
+      id: makeId(),
+      title: title,
+      category: currentPage,
+      date: document.getElementById('categoryTaskDate').value || '',
+      time: document.getElementById('categoryTaskTime').value || '',
+      notes: document.getElementById('categoryTaskNotes').value.trim(),
+      done: false,
+      reminded: false
+    };
+
+    tasks.push(newTask);
+
+    if (!saveTasks()) {
+      tasks.pop();
+      return;
+    }
+
+    // Clear the form and immediately display the new task.
+    event.target.reset();
+    renderTasks();
+  });
+
+document.getElementById('categoryTaskTitle')
+  .addEventListener('input', event => {
+    event.target.setCustomValidity('');
+  });
+
+function createTaskElement(task) {
+  const item = document.createElement('div');
+  item.className = 'task' + (task.done ? ' done' : '');
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = task.done;
+  checkbox.setAttribute('aria-label', 'Mark task complete');
+
+  checkbox.addEventListener('change', () => {
+    task.done = checkbox.checked;
+    saveTasks();
+    renderTasks();
+  });
+
+  const info = document.createElement('div');
+  info.className = 'task-info';
+
+  const title = document.createElement('div');
+  title.className = 'task-title';
+  title.textContent = task.title;
+  info.appendChild(title);
+
+  const meta = document.createElement('div');
+  meta.className = 'task-meta';
+  meta.textContent = task.date
+    ? 'Due: ' + task.date + (task.time ? ' · ' + task.time : '')
+    : 'No due date';
+  info.appendChild(meta);
+
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = task.category;
+  info.appendChild(tag);
+
+  if (task.notes) {
+    const notes = document.createElement('div');
+    notes.className = 'task-meta';
+    notes.textContent = task.notes;
+    info.appendChild(notes);
+  }
+
+  const del = document.createElement('button');
+  del.className = 'delete';
+  del.type = 'button';
+  del.textContent = '×';
+  del.title = 'Delete task';
+  del.setAttribute('aria-label', 'Delete ' + task.title);
+
+  del.addEventListener('click', () => {
+    if (confirm('Delete this task?')) {
+      tasks = tasks.filter(savedTask => savedTask.id !== task.id);
+      saveTasks();
+      renderTasks();
+    }
+  });
+
+  item.append(checkbox, info, del);
+  return item;
+}
+
+function fillList(container, list) {
+  container.replaceChildren();
+
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'Nothing here yet! Enjoy the free space. ♡';
+    container.appendChild(empty);
+    return;
+  }
+
+  list.forEach(task => {
+    container.appendChild(createTaskElement(task));
+  });
+}
+
+function renderTasks() {
+  const unfinished = tasks.filter(task => !task.done);
+
+  const dated = unfinished
+    .filter(task => task.date)
+    .sort((a, b) =>
+      (a.date + a.time).localeCompare(b.date + b.time)
+    );
+
+  document.getElementById('totalCount').textContent = tasks.length;
+  document.getElementById('doneCount').textContent =
+    tasks.filter(task => task.done).length;
+  document.getElementById('upcomingCount').textContent = dated.length;
+
+  const homeList = dated.length ? dated : unfinished;
+  fillList(document.getElementById('homeTasks'), homeList.slice(0, 5));
+
+  if (currentPage !== 'Home') {
+    const categoryTasks = tasks
+      .filter(task => task.category === currentPage)
+      .sort((a, b) =>
+        (a.date || '9999').localeCompare(b.date || '9999')
+      );
+
+    fillList(
+      document.getElementById('categoryTasks'),
+      categoryTasks
+    );
+  }
+}
+
+function updateDate() {
+  document.getElementById('today').textContent =
+    new Date().toLocaleDateString(undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    });
+}
+
+function updateNotificationStatus() {
+  const status = document.getElementById('notifyStatus');
+  const button = document.getElementById('notifyButton');
+
+  if (!('Notification' in window)) {
+    status.textContent = 'This browser does not support notifications.';
+    button.disabled = true;
+  } else if (Notification.permission === 'granted') {
+    status.textContent = 'Notifications are enabled. ♡';
+    button.textContent = 'Notifications enabled';
+  } else if (Notification.permission === 'denied') {
+    status.textContent =
+      'Notifications are blocked in your browser settings.';
+  } else {
+    status.textContent = 'You can allow notifications when ready.';
+  }
+}
+
+document.getElementById('notifyButton')
+  .addEventListener('click', async () => {
+    if (!('Notification' in window)) {
+      updateNotificationStatus();
+      return;
+    }
+
+    try {
+      await Notification.requestPermission();
+    } catch (error) {
+      console.warn('Notification permission request failed:', error);
+    }
+
+    updateNotificationStatus();
+    checkReminders();
+  });
+
+function checkReminders() {
+  if (!('Notification' in window) ||
+      Notification.permission !== 'granted') return;
+
+  const now = new Date();
+
+  tasks.forEach(task => {
+    if (task.done || task.reminded || !task.date || !task.time) return;
+
+    const due = new Date(task.date + 'T' + task.time);
+    if (Number.isNaN(due.getTime())) return;
+
+    const difference = now.getTime() - due.getTime();
+
+    if (difference >= 0 && difference < 60000) {
+      try {
+        new Notification('PlanBee reminder ♡', {
+          body: task.title + ' · ' + task.category
+        });
+
+        task.reminded = true;
+        saveTasks();
+      } catch (error) {
+        console.warn('Could not show notification:', error);
+      }
+    }
+  });
+}
+
+try {
+  setTheme(localStorage.getItem(COLOR_KEY) || '#f5c5d5');
+} catch (error) {
+  setTheme('#f5c5d5');
+}
+
+updateDate();
+renderTasks();
+updateNotificationStatus();
+checkReminders();
+setInterval(checkReminders, 15000);
 </script>
 </body>
 </html>
