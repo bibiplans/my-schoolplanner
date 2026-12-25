@@ -63,7 +63,7 @@
       font-size:22px;
     }
     nav {
-      display:flex; gap:7px; overflow-x:auto;
+      display:flex; gap:7px; flex-wrap:wrap;
       padding:10px 5%;
       background:rgba(255,254,254,.88);
       border-bottom:1px solid var(--line);
@@ -76,6 +76,21 @@
     }
     nav button.active, nav button:hover,
     .btn.primary { background:var(--pink); color:var(--ink); font-weight:bold; }
+    .nav-more { position:relative; flex:0 0 auto; }
+    .nav-more summary {
+      padding:9px 12px; border-radius:12px; background:var(--bg);
+      cursor:pointer; list-style:none;
+    }
+    .nav-more summary::-webkit-details-marker { display:none; }
+    .nav-more[open] summary { background:var(--pink); font-weight:bold; }
+    .nav-menu {
+      position:absolute; top:calc(100% + 8px); right:0; z-index:25;
+      display:grid; grid-template-columns:1fr 1fr; gap:6px;
+      min-width:260px; padding:10px; border:1px solid var(--line);
+      border-radius:16px; background:var(--card);
+      box-shadow:0 10px 30px rgba(84,60,74,.18);
+    }
+    .nav-menu button { text-align:left; }
     main { max-width:1200px; margin:24px auto; padding:0 20px 90px; }
     h1 { margin:0 0 8px; font-size:28px; }
     h2 { margin:0 0 12px; font-size:18px; }
@@ -160,6 +175,7 @@
     }
     .focus-time { font-size:38px; font-weight:bold; }
     .mode-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .timer-settings { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:330px; margin:16px auto; text-align:left; }
     .flashcard {
       min-height:210px; display:grid; place-items:center;
       text-align:center; font-size:24px;
@@ -222,17 +238,23 @@
   <nav id="nav" aria-label="Main navigation">
     <button class="active" data-page="Home">⌂ Home</button>
     <button data-page="Homework">▤ Homework</button>
-    <button data-page="Tests">☷ Tests</button>
-    <button data-page="Projects">▱ Projects</button>
-    <button data-page="Clubs">♧ Clubs</button>
-    <button data-page="Things Due">▦ Things Due</button>
-    <button data-page="Make-Up Tests">◷ Make-Up Tests</button>
-    <button data-page="Flashcards">🗂 Flashcards</button>
-    <button data-page="Quiz">📝 Quiz</button>
-    <button data-page="Music">♫ Music</button>
     <button data-page="Focus">⏱ Focus</button>
-    <button data-page="Profile">☺ Profile</button>
-    <button data-page="Games">🎮 Games</button>
+    <button data-page="Music">♫ Music</button>
+    <details class="nav-more" id="navMore">
+      <summary>＋ More</summary>
+      <div class="nav-menu">
+        <button class="btn" data-page="Tests">☷ Tests</button>
+        <button class="btn" data-page="Projects">▱ Projects</button>
+        <button class="btn" data-page="Clubs">♧ Clubs</button>
+        <button class="btn" data-page="Things Due">▦ Things Due</button>
+        <button class="btn" data-page="Make-Up Tests">◷ Make-Up Tests</button>
+        <button class="btn" data-page="Flashcards">🗂 Flashcards</button>
+        <button class="btn" data-page="Quiz">📝 Quiz</button>
+        <button class="btn" data-page="Study Buddy">✨ Study Buddy</button>
+        <button class="btn" data-page="Profile">☺ Profile</button>
+        <button class="btn" data-page="Games">🎮 Games</button>
+      </div>
+    </details>
   </nav>
 
   <main>
@@ -311,11 +333,36 @@
       </div>
     </section>
 
+    <section id="studyBuddyPage" class="hidden">
+      <h1>Study Buddy ✨</h1>
+      <p class="muted">Turn your notes into a ready-to-use AI study prompt. Your notes stay in this browser unless you choose to share the prompt with an AI service.</p>
+      <div class="grid">
+        <div class="card">
+          <label for="studyNotes">Paste your notes or a topic</label>
+          <textarea id="studyNotes" rows="9" placeholder="Paste class notes, a reading, or a topic you want to review..."></textarea>
+          <label for="studyGoal">What would you like help with?</label>
+          <select id="studyGoal">
+            <option value="Explain these notes in simple, student-friendly language and highlight the key ideas.">Explain the topic simply</option>
+            <option value="Create 5 practice questions from these notes, then put the answers in a separate answer key.">Make practice questions</option>
+            <option value="Turn these notes into question-and-answer flashcards, one pair per line separated by |.">Create flashcards</option>
+            <option value="Help me make a short study plan from these notes, with small steps and breaks.">Make a study plan</option>
+          </select>
+          <button class="btn primary" id="makeStudyPrompt" type="button">Create study prompt</button>
+        </div>
+        <div class="card">
+          <h2>Your prompt</h2>
+          <textarea id="studyPrompt" rows="11" readonly placeholder="Your study prompt will appear here."></textarea>
+          <button class="btn" id="copyStudyPrompt" type="button">Copy prompt</button>
+          <p class="muted">This planner does not send your information to an AI. Paste the prompt into an AI tool only if you want to use one.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="musicPage" class="hidden">
       <h1>Music corner ♫</h1>
       <div class="grid">
-        <div class="card"><h2>Christmas tunes 🎄</h2><p class="muted">Generated in-browser: Jingle Bells and Deck the Halls.</p><div class="form-grid"><button class="btn primary" data-tune="jingle" type="button">Jingle Bells</button><button class="btn" data-tune="deck" type="button">Deck the Halls</button><button class="btn danger" id="stopMusic" type="button">Stop</button></div></div>
-        <div class="card"><h2>Your music</h2><input id="musicFile" type="file" accept="audio/*"><div id="musicPlayer" class="music-row"></div></div>
+        <div class="card"><h2>Holiday melodies 🎄</h2><p class="muted">Play cheerful built-in melodies, or add your own music below.</p><div class="form-grid"><button class="btn primary" data-tune="jingle" type="button">Jingle Bells</button><button class="btn" data-tune="deck" type="button">Deck the Halls</button><button class="btn danger" id="stopMusic" type="button">Stop</button></div></div>
+        <div class="card"><h2>Your music</h2><label for="musicFile">Play a music file from your device</label><input id="musicFile" type="file" accept="audio/*"><label for="musicUrl">Or play music from a URL</label><input id="musicUrl" type="url" placeholder="https://example.com/song.mp3"><button class="btn primary" id="playMusicUrl" type="button">Play URL</button><div id="musicPlayer" class="music-row"></div></div>
       </div>
     </section>
 
@@ -324,6 +371,8 @@
       <div class="card" style="max-width:520px;margin:auto;text-align:center">
         <div class="mode-row"><button class="btn primary" data-mode="25" type="button">Focus 25</button><button class="btn" data-mode="5" type="button">Break 5</button><button class="btn" data-mode="15" type="button">Break 15</button></div>
         <div class="focus-ring"><div><div class="focus-time" id="focusTime">25:00</div><div class="muted" id="focusLabel">Ready to focus</div></div></div>
+        <div class="timer-settings"><div><label for="focusMinutes">Focus minutes</label><input id="focusMinutes" type="number" min="1" max="180" value="25"></div><div><label for="breakMinutes">Break minutes</label><input id="breakMinutes" type="number" min="1" max="60" value="5"></div></div>
+        <button class="btn" id="applyTimer" type="button">Set custom timer</button>
         <button class="btn primary" id="focusToggle" type="button">Start</button><button class="btn" id="focusReset" type="button">Reset</button>
       </div>
     </section>
@@ -337,7 +386,7 @@
           <label for="profileFile">Profile picture</label><input id="profileFile" type="file" accept="image/*">
           <button class="btn primary" id="saveProfile" type="button">Save profile</button>
         </div>
-        <div class="card"><h2>My stats 📊</h2><p>Total tasks: <strong id="statTotal">0</strong></p><p>Completed: <strong id="statDone">0</strong></p><p>Current streak: <strong id="statStreak">0</strong></p><p>Bee coins: <strong id="statCoins">0</strong></p><h2>Background</h2><label for="customColor">Button / accent color</label><input id="customColor" type="color" value="#f3a8c3"><label for="backgroundFile">Background image</label><input id="backgroundFile" type="file" accept="image/*"><button class="btn" id="clearBackground" type="button">Clear background</button></div>
+        <div class="card"><h2>My stats 📊</h2><p>Total tasks: <strong id="statTotal">0</strong></p><p>Completed: <strong id="statDone">0</strong></p><p>Current streak: <strong id="statStreak">0</strong></p><p>Bee coins: <strong id="statCoins">0</strong></p><h2>Background</h2><label for="customColor">Button / accent color</label><input id="customColor" type="color" value="#f3a8c3"><label for="backgroundStyle">Background style</label><select id="backgroundStyle"><option value="soft">Soft pink</option><option value="lavender">Lavender</option><option value="mint">Mint</option><option value="sky">Sky blue</option><option value="sunset">Sunset</option></select><label for="backgroundFile">Or upload a background image</label><input id="backgroundFile" type="file" accept="image/*"><button class="btn" id="clearBackground" type="button">Clear background image</button></div>
       </div>
     </section>
 
@@ -372,7 +421,8 @@
   const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
   function normalizeTask(task) {
     const category=task.category||task.type||'Homework';
-    return {id:task.id||makeId(),title:task.title||task.name||task.task||'Untitled task',category:categories.includes(category)?category:'Homework',date:task.date||task.dueDate||task.due||'',time:task.time||task.reminderTime||'',notes:task.notes||task.description||'',done:Boolean(task.done||task.completed),reminded:Boolean(task.reminded)};
+    const done=Boolean(task.done||task.completed);
+    return {id:task.id||makeId(),title:task.title||task.name||task.task||'Untitled task',category:categories.includes(category)?category:'Homework',date:task.date||task.dueDate||task.due||'',time:task.time||task.reminderTime||'',notes:task.notes||task.description||'',done,reminded:Boolean(task.reminded),rewarded:Boolean(task.rewarded||done)};
   }
   function loadTasks() {
     try {
@@ -403,13 +453,15 @@
 
   function showPage(page){
     currentPage=page;
+    const pageKey=page.replace(/\s+/g,'').toLowerCase();
     const pages=['Home','Homework','Tests','Projects','Clubs','Things Due','Make-Up Tests'];
     document.getElementById('homePage').classList.toggle('hidden',page==='Home'?false:true);
     document.getElementById('categoryPage').classList.toggle('hidden',pages.includes(page)&&page!== 'Home'?false:true);
-    ['flashcards','quiz','music','focus','profile','games'].forEach(name=>{
-      document.getElementById(name+'Page').classList.toggle('hidden',page.toLowerCase()!==name);
+    ['flashcards','quiz','studyBuddy','music','focus','profile','games'].forEach(name=>{
+      document.getElementById(name+'Page').classList.toggle('hidden',pageKey!==name.toLowerCase());
     });
     document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
+    document.getElementById('navMore').open=false;
     if(pages.includes(page)&&page!== 'Home'){
       document.getElementById('categoryHeading').textContent=page;
       document.getElementById('categoryDescription').textContent='Everything for '+page.toLowerCase()+', all in one place. ♡';
@@ -439,8 +491,9 @@
     const item=document.createElement('div'); item.className='task'+(task.done?' done':'');
     const checkbox=document.createElement('input'); checkbox.type='checkbox'; checkbox.checked=task.done;
     checkbox.addEventListener('change',()=>{
+      const wasDone=task.done;
       task.done=checkbox.checked;
-      if(task.done) addCoins(5);
+      if(task.done&&!wasDone&&!task.rewarded){task.rewarded=true;addCoins(5);}
       updateStreak(task.done);
       saveTasks();renderTasks();
     });
@@ -485,12 +538,13 @@
   }
   function updateStreak(completed){
     if(!completed) return;
-    const today=new Date().toISOString().slice(0,10),last=localStorage.getItem('planbeeLastDay');
+    const dateKey=date=>date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+    const today=dateKey(new Date()),last=localStorage.getItem('planbeeLastDay');
     if(last===today) return;
     let streak=getStreak();
     if(last){
       const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
-      streak=yesterday.toISOString().slice(0,10)===last?streak+1:1;
+      streak=dateKey(yesterday)===last?streak+1:1;
     }else streak=1;
     localStorage.setItem('planbeeStreak',String(streak));localStorage.setItem('planbeeLastDay',today);updateStats();
   }
@@ -542,31 +596,53 @@
   document.getElementById('quickInput').addEventListener('keydown',event=>{if(event.key==='Enter')document.getElementById('addQuick').click();});
   document.getElementById('toggleQuick').addEventListener('click',()=>{
     const aside=document.getElementById('cornerTodo');aside.classList.toggle('closed');
+    localStorage.setItem('planbeeQuickClosed',String(aside.classList.contains('closed')));
     document.getElementById('toggleQuick').textContent=aside.classList.contains('closed')?'＋':'—';
   });
 
   let flashcards=[],flashcardIndex=0,cardShowingQuestion=true;
+  function splitDelimitedLine(line,separator){
+    const values=[];let value='',quoted=false;
+    for(let index=0;index<line.length;index++){
+      const character=line[index];
+      if(character==='"'){
+        if(quoted&&line[index+1]==='"'){value+='"';index++;}
+        else quoted=!quoted;
+      }else if(character===separator&&!quoted){values.push(value.trim());value='';}
+      else value+=character;
+    }
+    values.push(value.trim());return values;
+  }
   function parseFlashcards(text){
     const result=[];
     text.split(/\r?\n/).forEach(line=>{
       if(!line.trim())return;
-      let parts=line.includes('|')?line.split('|'):line.includes('\t')?line.split('\t'):null;
-      if(parts&&parts.length>=2)result.push({q:parts[0].trim(),a:parts.slice(1).join('|').trim()});
+      const separator=line.includes('|')?'|':line.includes('\t')?'\t':',';
+      const parts=splitDelimitedLine(line,separator);
+      if(parts&&parts.length>=2)result.push({q:parts[0].trim(),a:parts.slice(1).join(separator).trim()});
     });
     return result;
+  }
+  function saveFlashcards(){
+    try{localStorage.setItem('planbeeFlashcards',JSON.stringify(flashcards));}
+    catch(error){console.error(error);alert('Could not save these flashcards. Try a smaller document.');}
   }
   document.getElementById('flashcardFile').addEventListener('change',async event=>{
     const file=event.target.files[0];if(!file)return;
     if(file.size>2*1024*1024){alert('Please choose a document smaller than 2 MB.');return;}
     const text=await file.text();
+    document.getElementById('flashcardInput').value=text;
+    localStorage.setItem('planbeeFlashcardText',text);
     if(file.name.toLowerCase().endsWith('.json')){
-      try{const data=JSON.parse(text);flashcards=Array.isArray(data)?data.map(item=>({q:item.question||item.q||item.front||'',a:item.answer||item.a||item.back||'' })).filter(card=>card.q&&card.a):[];}catch(error){flashcards=[];}
+      try{const data=JSON.parse(text);flashcards=Array.isArray(data)?data.filter(item=>item&&typeof item==='object').map(item=>({q:item.question||item.q||item.front||'',a:item.answer||item.a||item.back||'' })).filter(card=>card.q&&card.a):[];}catch(error){flashcards=[];}
     }else flashcards=parseFlashcards(text);
-    flashcardIndex=0;cardShowingQuestion=true;renderCard();
+    flashcardIndex=0;cardShowingQuestion=true;saveFlashcards();renderCard();
   });
   document.getElementById('loadFlashcards').addEventListener('click',()=>{
     flashcards=parseFlashcards(document.getElementById('flashcardInput').value);
     flashcardIndex=0;cardShowingQuestion=true;renderCard();
+    localStorage.setItem('planbeeFlashcardText',document.getElementById('flashcardInput').value);
+    saveFlashcards();
   });
   function renderCard(){
     document.getElementById('flashcardCount').textContent=flashcards.length+' card'+(flashcards.length===1?'':'s');
@@ -579,19 +655,30 @@
   document.getElementById('prevCard').addEventListener('click',()=>{if(flashcards.length){flashcardIndex=(flashcardIndex-1+flashcards.length)%flashcards.length;cardShowingQuestion=true;renderCard();}});
 
   let quiz=[],quizIndex=0,quizScore=0;
+  let quizRewarded=false;
   document.getElementById('loadQuiz').addEventListener('click',()=>{
-    quiz=document.getElementById('quizInput').value.split(/\r?\n/).map(line=>{
+    const quizText=document.getElementById('quizInput').value;
+    localStorage.setItem('planbeeQuizText',quizText);
+    quiz=quizText.split(/\r?\n/).map(line=>{
       const parts=line.includes('|')?line.split('|').map(value=>value.trim()):[];
       return parts.length>=2?{q:parts[0],answers:parts.slice(1),correct:parts[1]}:null;
     }).filter(Boolean);
-    quizIndex=0;quizScore=0;renderQuiz();
+    quizIndex=0;quizScore=0;quizRewarded=false;renderQuiz();
   });
   function renderQuiz(){
     const area=document.getElementById('quizArea');
     if(!quiz.length){area.textContent='No valid questions found.';return;}
-    if(quizIndex>=quiz.length){area.innerHTML='<h2>Quiz complete! 🎉</h2><p>You scored '+quizScore+' / '+quiz.length+'</p>';addCoins(quizScore*2);return;}
+    if(quizIndex>=quiz.length){
+      area.replaceChildren();
+      const heading=document.createElement('h2');heading.textContent='Quiz complete! 🎉';
+      const score=document.createElement('p');score.textContent='You scored '+quizScore+' / '+quiz.length;
+      area.append(heading,score);
+      if(!quizRewarded){addCoins(quizScore*2);quizRewarded=true;}
+      return;
+    }
     const item=quiz[quizIndex],answers=[...item.answers].sort(()=>Math.random()-0.5);
-    area.innerHTML='<h2>'+item.q+'</h2>';
+    area.replaceChildren();
+    const heading=document.createElement('h2');heading.textContent=item.q;area.appendChild(heading);
     answers.forEach(answer=>{
       const button=document.createElement('button');button.className='btn';button.style.margin='5px';button.textContent=answer;
       button.addEventListener('click',()=>{if(answer===item.correct){quizScore++;}quizIndex++;renderQuiz();});
@@ -600,7 +687,8 @@
   }
 
   let audioContext=null, musicNodes=[];
-  function stopMusic(){musicNodes.forEach(node=>{try{node.stop();}catch(error){}});musicNodes=[];}
+  let uploadedPlayer=null;
+  function stopMusic(){musicNodes.forEach(node=>{try{node.stop();}catch(error){}});musicNodes=[];if(uploadedPlayer)uploadedPlayer.pause();}
   document.getElementById('stopMusic').addEventListener('click',stopMusic);
   function playTune(name){
     stopMusic();audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
@@ -618,22 +706,54 @@
   document.querySelectorAll('[data-tune]').forEach(button=>button.addEventListener('click',()=>playTune(button.dataset.tune)));
   document.getElementById('musicFile').addEventListener('change',event=>{
     const file=event.target.files[0];if(!file)return;
-    const url=URL.createObjectURL(file),player=document.createElement('audio');player.controls=true;player.src=url;
-    const box=document.getElementById('musicPlayer');box.replaceChildren(player);
+    const url=URL.createObjectURL(file);playAudio(url);
   });
+  function playAudio(source){
+    stopMusic();
+    const player=document.createElement('audio');player.controls=true;player.src=source;player.autoplay=true;
+    const box=document.getElementById('musicPlayer');box.replaceChildren(player);uploadedPlayer=player;
+  }
+  document.getElementById('playMusicUrl').addEventListener('click',()=>{
+    const input=document.getElementById('musicUrl');
+    if(!input.value.trim()){input.setCustomValidity('Enter a music URL first.');input.reportValidity();return;}
+    try {
+      const url=new URL(input.value);
+      if(!['http:','https:'].includes(url.protocol))throw new Error('Unsupported protocol');
+      input.setCustomValidity('');localStorage.setItem('planbeeMusicUrl',url.href);playAudio(url.href);
+    }catch(error){input.setCustomValidity('Enter a valid http or https music URL.');input.reportValidity();}
+  });
+  document.getElementById('musicUrl').addEventListener('input',event=>event.target.setCustomValidity(''));
 
-  let focusSeconds=25*60,focusTimer=null,focusRunning=false;
+  let focusSeconds=25*60,focusDuration=25*60,focusTimer=null,focusRunning=false,focusSession='focus';
+  const focusMinutesInput=document.getElementById('focusMinutes'),breakMinutesInput=document.getElementById('breakMinutes');
+  try{
+    focusMinutesInput.value=localStorage.getItem('planbeeFocusMinutes')||'25';
+    breakMinutesInput.value=localStorage.getItem('planbeeBreakMinutes')||'5';
+  }catch(error){console.error(error);}
   function renderFocus(){const minutes=Math.floor(focusSeconds/60),seconds=focusSeconds%60;document.getElementById('focusTime').textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
   document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
-    clearInterval(focusTimer);focusRunning=false;focusSeconds=Number(button.dataset.mode)*60;
-    document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent=Number(button.dataset.mode)===25?'Ready to focus':'Ready to break';renderFocus();
+    clearInterval(focusTimer);focusRunning=false;
+    const mode=Number(button.dataset.mode);
+    focusSession=mode===25?'focus':'break';
+    const minutes=mode===25?Number(focusMinutesInput.value):mode===5?Number(breakMinutesInput.value):mode;
+    focusDuration=minutes*60;focusSeconds=focusDuration;
+    document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent=focusSession==='focus'?'Ready to focus':'Ready to break';renderFocus();
   }));
+  document.getElementById('applyTimer').addEventListener('click',()=>{
+    const focus=Number(focusMinutesInput.value),rest=Number(breakMinutesInput.value);
+    if(!Number.isInteger(focus)||focus<1||focus>180||!Number.isInteger(rest)||rest<1||rest>60){
+      alert('Choose a focus time from 1–180 minutes and a break from 1–60 minutes.');return;
+    }
+    localStorage.setItem('planbeeFocusMinutes',String(focus));localStorage.setItem('planbeeBreakMinutes',String(rest));
+    clearInterval(focusTimer);focusRunning=false;focusSession='focus';focusDuration=focus*60;focusSeconds=focusDuration;
+    document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent='Ready to focus';renderFocus();
+  });
   document.getElementById('focusToggle').addEventListener('click',()=>{
     if(focusRunning){clearInterval(focusTimer);focusRunning=false;document.getElementById('focusToggle').textContent='Resume';return;}
     focusRunning=true;document.getElementById('focusToggle').textContent='Pause';document.getElementById('focusLabel').textContent='Stay with it!';
     focusTimer=setInterval(()=>{focusSeconds--;renderFocus();if(focusSeconds<=0){clearInterval(focusTimer);focusRunning=false;document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent='Time! ♡';if('Notification'in window&&Notification.permission==='granted')new Notification('PlanBee timer',{body:'Timer complete!'});}},1000);
   });
-  document.getElementById('focusReset').addEventListener('click',()=>{clearInterval(focusTimer);focusRunning=false;focusSeconds=25*60;renderFocus();document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent='Ready to focus';});
+  document.getElementById('focusReset').addEventListener('click',()=>{clearInterval(focusTimer);focusRunning=false;focusSeconds=focusDuration;renderFocus();document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent=focusSession==='focus'?'Ready to focus':'Ready to break';});
 
   const dares=['Stretch for 30 seconds','Tell a joke','Take 10 deep breaths','Drink some water','Walk around the room','Name 5 things you can see','Do 10 gentle jumps'];
   document.getElementById('dareButton').addEventListener('click',()=>{document.getElementById('dareText').textContent=dares[Math.floor(Math.random()*dares.length)];});
@@ -662,7 +782,28 @@
     if(file.size>3*1024*1024){alert('Please choose an image smaller than 3 MB.');return;}
     const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage='url('+reader.result+')';localStorage.setItem('planbeeBackground',reader.result);};reader.readAsDataURL(file);
   });
-  document.getElementById('clearBackground').addEventListener('click',()=>{document.body.style.backgroundImage='';localStorage.removeItem('planbeeBackground');});
+  const backgroundStyles={
+    soft:'linear-gradient(135deg,#fff7fb,#fffefe)',
+    lavender:'linear-gradient(135deg,#f6f0ff,#fffafe)',
+    mint:'linear-gradient(135deg,#edf8f1,#fafffc)',
+    sky:'linear-gradient(135deg,#eef8ff,#fbfdff)',
+    sunset:'linear-gradient(135deg,#fff0e6,#fff5f8)'
+  };
+  function setBackgroundStyle(style){
+    const selected=Object.prototype.hasOwnProperty.call(backgroundStyles,style)?style:'soft';
+    document.getElementById('backgroundStyle').value=selected;
+    document.body.style.background=backgroundStyles[selected];
+    document.body.style.backgroundAttachment='fixed';
+    localStorage.setItem('planbeeBackgroundStyle',selected);
+  }
+  document.getElementById('backgroundStyle').addEventListener('change',event=>{
+    setBackgroundStyle(event.target.value);
+    document.body.style.backgroundImage='';
+    localStorage.removeItem('planbeeBackground');
+  });
+  document.getElementById('clearBackground').addEventListener('click',()=>{
+    document.body.style.backgroundImage='';localStorage.removeItem('planbeeBackground');
+  });
 
   function createSnow(){
     const box=document.getElementById('snow');box.replaceChildren();
@@ -690,7 +831,26 @@
   });
 
   document.getElementById('clearAnger').addEventListener('click',()=>{
-    const box=document.getElementById('angerText');box.value='';box.placeholder='Breathe in... breathe out. Released. ♡';
+    const box=document.getElementById('angerText');box.value='';localStorage.removeItem('planbeeAngerDraft');box.placeholder='Breathe in... breathe out. Released. ♡';
+  });
+  const angerText=document.getElementById('angerText');
+  try{angerText.value=localStorage.getItem('planbeeAngerDraft')||'';}catch(error){console.error(error);}
+  angerText.addEventListener('input',()=>localStorage.setItem('planbeeAngerDraft',angerText.value));
+
+  document.getElementById('makeStudyPrompt').addEventListener('click',()=>{
+    const notes=document.getElementById('studyNotes').value.trim();
+    if(!notes){document.getElementById('studyNotes').setCustomValidity('Paste some notes or enter a topic first.');document.getElementById('studyNotes').reportValidity();return;}
+    document.getElementById('studyNotes').setCustomValidity('');
+    const goal=document.getElementById('studyGoal').value;
+    document.getElementById('studyPrompt').value=goal+'\n\nUse only the notes below as source material. If something is unclear, say so rather than guessing.\n\n'+notes;
+  });
+  document.getElementById('studyNotes').addEventListener('input',event=>event.target.setCustomValidity(''));
+  document.getElementById('studyNotes').value=localStorage.getItem('planbeeStudyNotes')||'';
+  document.getElementById('studyNotes').addEventListener('input',event=>localStorage.setItem('planbeeStudyNotes',event.target.value));
+  document.getElementById('copyStudyPrompt').addEventListener('click',async()=>{
+    const prompt=document.getElementById('studyPrompt');
+    if(!prompt.value){prompt.focus();return;}
+    try{await navigator.clipboard.writeText(prompt.value);}catch(error){prompt.focus();prompt.select();document.execCommand('copy');}
   });
 
   function newMemory(){
@@ -718,7 +878,18 @@
 
   try{
     setTheme(localStorage.getItem(COLOR_KEY)||'#f3a8c3');
+    setBackgroundStyle(localStorage.getItem('planbeeBackgroundStyle')||'soft');
     const background=localStorage.getItem('planbeeBackground');if(background)document.body.style.backgroundImage='url('+background+')';
+    const savedQuickClosed=localStorage.getItem('planbeeQuickClosed')==='true';
+    document.getElementById('cornerTodo').classList.toggle('closed',savedQuickClosed);
+    document.getElementById('toggleQuick').textContent=savedQuickClosed?'＋':'—';
+    document.getElementById('musicUrl').value=localStorage.getItem('planbeeMusicUrl')||'';
+    document.getElementById('flashcardInput').value=localStorage.getItem('planbeeFlashcardText')||'';
+    document.getElementById('quizInput').value=localStorage.getItem('planbeeQuizText')||'';
+    const savedCards=localStorage.getItem('planbeeFlashcards');
+    if(savedCards)flashcards=JSON.parse(savedCards);
+    else if(document.getElementById('flashcardInput').value)flashcards=parseFlashcards(document.getElementById('flashcardInput').value);
+    renderCard();
   }catch(error){setTheme('#f3a8c3');}
   updateDate();renderTasks();renderQuick();updateNotificationStatus();checkReminders();updateStats();loadProfile();setupWinter();newMemory();
   setInterval(checkReminders,15000);
