@@ -1,670 +1,727 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlanBee ♡</title>
-<link rel="icon" type="image/png" href="Kawaii%20PlanBee%20Bee%20Badge.png">
-<style>
-:root {
-  --pink:#f5c5d5;
-  --bg:#fff8fa;
-  --card:#fffdfc;
-  --ink:#514653;
-  --muted:#918391;
-  --line:#f0e5eb;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Trebuchet MS",Arial,sans-serif;
-}
-button,input,textarea { font:inherit; }
-button { cursor:pointer; }
-header {
-  padding:20px 5%;
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo img {
-  width: 120px;
-  height: 70px;
-  object-fit: contain;
-  display: block;
-}
-.tagline { color:var(--muted); font-size:12px; margin-top:4px; }
-.top-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.color-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-#customColor {
-  width:42px;
-  height:36px;
-  padding:2px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  cursor:pointer;
-}
-.btn {
-  border:0;
-  border-radius:13px;
-  padding:10px 14px;
-  background:var(--bg);
-  color:var(--ink);
-}
-.btn.primary,nav button.active { background:var(--pink); font-weight:bold; }
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:13px 5%;
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-}
-nav button {
-  border:0;
-  border-radius:13px;
-  padding:10px 14px;
-  background:var(--bg);
-  color:var(--ink);
-}
-nav button:hover { background:var(--pink); }
-main { max-width:1200px; margin:25px auto; padding:0 22px; }
-h1 { font-size:28px; margin-bottom:8px; }
-h2 { font-size:19px; }
-p { line-height:1.5; }
-.muted { color:var(--muted); }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-}
-.card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:18px;
-  box-shadow:0 5px 18px #6d4c5a08;
-  min-width:0;
-}
-.big-number { font-size:30px; font-weight:bold; margin:12px 0; }
-input,textarea {
-  width:100%;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:white;
-  color:var(--ink);
-  margin:5px 0 12px;
-}
-label { font-size:13px; font-weight:bold; display:block; }
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.category-layout {
-  display:grid;
-  grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);
-  gap:18px;
-  align-items:start;
-}
-.task {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-}
-.task:last-child { border-bottom:0; }
-.task input[type=checkbox] { width:18px; margin-top:4px; }
-.task-info { flex:1; min-width:0; overflow-wrap:anywhere; }
-.task-title { font-weight:bold; }
-.task.done .task-title { text-decoration:line-through; opacity:.55; }
-.task-meta { font-size:12px; color:var(--muted); margin-top:5px; overflow-wrap:anywhere; }
-.tag {
-  display:inline-block;
-  background:#e8def7;
-  padding:4px 8px;
-  border-radius:9px;
-  font-size:11px;
-  margin-top:5px;
-}
-.delete {
-  border:0;
-  background:transparent;
-  color:#b36c83;
-  padding:5px;
-  font-size:19px;
-}
-.empty { text-align:center; padding:22px; color:var(--muted); }
-.hidden { display:none !important; }
-footer { text-align:center; color:var(--muted); padding:30px 15px; font-size:13px; }
-@media(max-width:600px) {
-  header { padding:18px; }
-  nav { padding:12px 15px; }
-  nav button { padding:9px 11px; }
-  main { padding:0 14px; }
-  .category-layout { grid-template-columns:1fr; }
-  .logo { font-size:25px; }
-.logo { font-size:36px; }
-  .tagline { font-size:11px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanBee ♡</title>
+  <link rel="icon" type="image/png" href="Kawaii%20PlanBee%20Bee%20Badge.png">
+  <style>
+    :root {
+      --pink:#f3a8c3;
+      --bg:#fff7fb;
+      --card:#fffefe;
+      --ink:#514653;
+      --muted:#918391;
+      --line:#eee1e8;
+      --success:#72a98f;
+      --danger:#c86d82;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ink);
+      font-family:"Trebuchet MS",Arial,sans-serif;
+      background:var(--bg);
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+    }
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; }
+    input,textarea,select {
+      width:100%;
+      padding:11px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:white;
+      color:var(--ink);
+    }
+    textarea { resize:vertical; }
+    label { display:block; margin-bottom:5px; font-size:13px; font-weight:bold; }
+    header {
+      position:sticky; top:0; z-index:20;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      padding:14px 5%;
+      background:rgba(255,254,254,.96);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(12px);
+    }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand img { width:52px; height:52px; object-fit:contain; }
+    .brand-name { font-size:27px; font-weight:bold; }
+    .brand-name span { color:var(--pink); }
+    .tagline { color:var(--muted); font-size:11px; }
+    .header-actions { display:flex; align-items:center; gap:8px; }
+    .avatar {
+      width:44px; height:44px; border-radius:50%;
+      display:grid; place-items:center;
+      border:2px solid var(--pink);
+      background:var(--card);
+      background-size:cover; background-position:center;
+      font-size:22px;
+    }
+    nav {
+      display:flex; gap:7px; overflow-x:auto;
+      padding:10px 5%;
+      background:rgba(255,254,254,.88);
+      border-bottom:1px solid var(--line);
+    }
+    nav button {
+      flex:0 0 auto;
+      border:0; border-radius:12px;
+      padding:9px 12px;
+      background:var(--bg); color:var(--ink);
+    }
+    nav button.active, nav button:hover,
+    .btn.primary { background:var(--pink); color:var(--ink); font-weight:bold; }
+    main { max-width:1200px; margin:24px auto; padding:0 20px 90px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    h2 { margin:0 0 12px; font-size:18px; }
+    p { line-height:1.5; }
+    .muted { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    .card {
+      min-width:0;
+      background:rgba(255,254,254,.96);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 7px 20px rgba(84,60,74,.07);
+    }
+    .btn {
+      border:0; border-radius:12px;
+      padding:9px 12px;
+      background:var(--bg); color:var(--ink);
+    }
+    .btn.danger { background:#fdebf0; color:#9e4c63; }
+    .btn.small { padding:7px 9px; font-size:12px; }
+    .big-number { font-size:30px; font-weight:bold; margin:8px 0; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .task {
+      display:flex; align-items:flex-start; gap:10px;
+      padding:12px 0; border-bottom:1px solid var(--line);
+    }
+    .task:last-child { border-bottom:0; }
+    .task input[type=checkbox] { width:18px; margin:4px 0 0; }
+    .task-info { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .task.done .task-title { text-decoration:line-through; opacity:.55; }
+    .task-title { font-weight:bold; }
+    .task-meta { margin-top:4px; color:var(--muted); font-size:12px; }
+    .tag { display:inline-block; margin-top:5px; padding:4px 8px; border-radius:9px; background:#e8def7; font-size:11px; }
+    .delete { border:0; background:transparent; color:var(--danger); font-size:19px; }
+    .empty { padding:22px; text-align:center; color:var(--muted); }
+    .hidden { display:none !important; }
+    .corner-todo {
+      position:fixed; right:18px; bottom:18px; z-index:30;
+      width:min(310px,calc(100vw - 36px));
+      max-height:70vh;
+      border-radius:18px;
+      background:rgba(255,254,254,.98);
+      border:1px solid var(--line);
+      box-shadow:0 10px 30px rgba(84,60,74,.18);
+      overflow:hidden;
+    }
+    .corner-todo.closed .corner-body { display:none; }
+    .corner-head {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px; border-bottom:1px solid var(--line);
+    }
+    .corner-body { padding:12px; max-height:55vh; overflow:auto; }
+    .quick-row { display:flex; gap:7px; }
+    .quick-row input { margin:0; }
+    .quick-row button { width:45px; }
+    .quick-list { margin-top:8px; }
+    .quick-item { display:flex; align-items:center; gap:8px; padding:7px 0; }
+    .quick-item input { width:16px; }
+    .quick-item span { flex:1; overflow-wrap:anywhere; }
+    .quick-item.done span { text-decoration:line-through; opacity:.55; }
+    .snow {
+      position:fixed; inset:0; z-index:45; pointer-events:none;
+      opacity:.8; overflow:hidden;
+    }
+    .flake {
+      position:absolute; top:-20px;
+      color:white; text-shadow:0 0 3px #b8d7e8;
+      animation:snowfall linear infinite;
+    }
+    @keyframes snowfall { to { transform:translateY(105vh) rotate(360deg); } }
+    .christmas .brand-name span { color:#bd3b4d; }
+    .christmas header { box-shadow:inset 0 -3px #b63b4d,inset 0 -5px #5d9467; }
+    .countdown { font-size:18px; font-weight:bold; color:#b53b4d; }
+    .progress { height:10px; border-radius:10px; background:var(--line); overflow:hidden; }
+    .progress > div { height:100%; width:0; background:var(--pink); transition:.25s; }
+    .focus-ring {
+      width:180px; height:180px; margin:12px auto;
+      border-radius:50%; display:grid; place-items:center;
+      border:12px solid var(--pink);
+      background:var(--card);
+    }
+    .focus-time { font-size:38px; font-weight:bold; }
+    .mode-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .flashcard {
+      min-height:210px; display:grid; place-items:center;
+      text-align:center; font-size:24px;
+      user-select:none;
+    }
+    .music-row { display:flex; align-items:center; gap:9px; }
+    .music-row audio { flex:1; height:40px; }
+    .mint { background:#edf8f1; }
+    .angry { background:linear-gradient(135deg,#fff,#fff0f3); }
+    .anger-box { min-height:170px; }
+    .modal {
+      position:fixed; inset:0; z-index:100;
+      display:grid; place-items:center;
+      background:rgba(63,43,52,.45);
+      padding:20px;
+    }
+    .modal-box {
+      max-width:480px; width:100%;
+      text-align:center;
+      background:#fffefe;
+      border:4px solid #e9b6c5;
+      border-radius:24px;
+      padding:28px;
+    }
+    .modal-box h2 { font-size:28px; color:#b43d50; }
+    .game-grid { display:grid; grid-template-columns:repeat(4,70px); gap:8px; justify-content:center; }
+    .game-tile {
+      width:70px; height:70px; border:0; border-radius:12px;
+      background:var(--pink); font-size:26px;
+    }
+    footer { text-align:center; color:var(--muted); padding:22px; font-size:13px; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      nav { padding:9px 14px; }
+      main { padding:0 12px 100px; }
+      .brand img { width:42px; height:42px; }
+      .brand-name { font-size:22px; }
+      .form-grid { grid-template-columns:1fr; }
+      .corner-todo { right:10px; bottom:10px; }
+      .game-grid { grid-template-columns:repeat(4,62px); }
+      .game-tile { width:62px; height:62px; }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <div>
-<div class="logo">Plan<span>Bee</span> <small>♡</small></div>
-    <div class="tagline">a little space for your big ideas ✿</div>
-  </div>
-  <div class="top-controls">
-    <div class="color-controls">
-      <label for="customColor">Choose color</label>
-      <input id="customColor" type="color" value="#f5c5d5">
-      <button class="btn primary" id="applyColor" type="button">Apply Color</button>
-      <button class="btn" id="resetColor" type="button">Reset</button>
-    </div>
-  </div>
-</header>
-
-<nav id="nav" aria-label="Main navigation">
-  <button class="active" data-page="Home">⌂ Home</button>
-  <button data-page="Homework">▤ Homework</button>
-  <button data-page="Tests">☷ Tests</button>
-  <button data-page="Projects">▱ Projects</button>
-  <button data-page="Clubs">♧ Clubs</button>
-  <button data-page="Things Due">▦ Things Due</button>
-  <button data-page="Make-Up Tests">◷ Make-Up Tests</button>
-</nav>
-
-<main>
-  <section id="homePage">
-    <h1>Welcome to PlanBee! 🌷</h1>
-    <p class="muted" id="today"></p>
-
-    <div class="grid">
-      <div class="card">
-        <h2>My tasks ♡</h2>
-        <div class="big-number" id="totalCount">0</div>
-        <div class="muted">tasks to keep track of</div>
-      </div>
-      <div class="card">
-        <h2>Completed ✨</h2>
-        <div class="big-number" id="doneCount">0</div>
-        <div class="muted">tasks checked off</div>
-      </div>
-      <div class="card">
-        <h2>Coming up 📅</h2>
-        <div class="big-number" id="upcomingCount">0</div>
-        <div class="muted">unfinished tasks with due dates</div>
+  <header>
+    <div class="brand">
+      <img src="Kawaii%20PlanBee%20Bee%20Badge.png" alt="PlanBee">
+      <div>
+        <div class="brand-name">Plan<span>Bee</span> ♡</div>
+        <div class="tagline">a little space for your big ideas</div>
       </div>
     </div>
-
-    <div class="card" style="margin-top:18px">
-      <h2>Coming up next 🌼</h2>
-      <div id="homeTasks"></div>
+    <div class="header-actions">
+      <button class="btn" id="themeButton" type="button">🎨 Theme</button>
+      <div class="avatar" id="headerAvatar" title="Profile">🐝</div>
     </div>
+  </header>
 
-    <div class="card" style="margin-top:18px">
-      <h2>Reminders 🔔</h2>
-      <p class="muted">Notifications work while PlanBee is open in this browser.</p>
-      <button class="btn primary" id="notifyButton" type="button">
-        Enable notifications
-      </button>
-      <p id="notifyStatus" class="muted"></p>
-    </div>
-  </section>
+  <nav id="nav" aria-label="Main navigation">
+    <button class="active" data-page="Home">⌂ Home</button>
+    <button data-page="Homework">▤ Homework</button>
+    <button data-page="Tests">☷ Tests</button>
+    <button data-page="Projects">▱ Projects</button>
+    <button data-page="Clubs">♧ Clubs</button>
+    <button data-page="Things Due">▦ Things Due</button>
+    <button data-page="Make-Up Tests">◷ Make-Up Tests</button>
+    <button data-page="Flashcards">🗂 Flashcards</button>
+    <button data-page="Quiz">📝 Quiz</button>
+    <button data-page="Music">♫ Music</button>
+    <button data-page="Focus">⏱ Focus</button>
+    <button data-page="Profile">☺ Profile</button>
+    <button data-page="Games">🎮 Games</button>
+  </nav>
 
-  <section id="categoryPage" class="hidden">
-    <h1 id="categoryHeading">Homework</h1>
-    <p class="muted">Everything for this category, all in one place. ♡</p>
+  <main>
+    <section id="homePage">
+      <h1 id="welcomeTitle">Welcome to PlanBee! 🌷</h1>
+      <p class="muted" id="today"></p>
+      <div class="grid">
+        <div class="card"><h2>My tasks ♡</h2><div class="big-number" id="totalCount">0</div><div class="muted">tasks to keep track of</div></div>
+        <div class="card"><h2>Completed ✨</h2><div class="big-number" id="doneCount">0</div><div class="muted">tasks checked off</div></div>
+        <div class="card"><h2>Streak 🔥</h2><div class="big-number" id="streakCount">0</div><div class="muted">days in a row</div></div>
+        <div class="card"><h2>Bee coins 🪙</h2><div class="big-number" id="coinCount">0</div><div class="muted">complete tasks to earn</div></div>
+      </div>
 
-    <div class="category-layout">
-      <div class="card">
-        <h2 id="addFormHeading">Add a task ✏️</h2>
+      <div class="grid" style="margin-top:15px">
+        <div class="card"><h2>Coming up next 🌼</h2><div id="homeTasks"></div></div>
+        <div class="card">
+          <h2>Winter countdown ❄️</h2>
+          <div class="countdown" id="countdown"></div>
+          <p class="muted" id="winterNote">Christmas decorations stay until January 1, 2027.</p>
+          <button class="btn" id="dareButton" type="button">🎲 Break-time dare</button>
+          <p id="dareText" class="muted"></p>
+        </div>
+      </div>
 
-        <form id="categoryTaskForm">
-          <label for="categoryTaskTitle">Task name *</label>
-          <input
-            id="categoryTaskTitle"
-            maxlength="180"
-            placeholder="What do you need to remember?"
-            required
-          >
+      <div class="grid" style="margin-top:15px">
+        <div class="card mint"><h2>Anger outlet 💨</h2><p class="muted">Type it out. This stays only in your browser.</p><textarea id="angerText" class="anger-box" placeholder="Let it all out..."></textarea><button class="btn primary" id="clearAnger" type="button">Release & clear</button></div>
+        <div class="card"><h2>Reminders 🔔</h2><p class="muted" id="notifyStatus">Notifications work while PlanBee is open.</p><button class="btn primary" id="notifyButton" type="button">Enable notifications</button></div>
+      </div>
+    </section>
 
-          <div class="form-grid">
-            <div>
-              <label for="categoryTaskDate">Due date (optional)</label>
-              <input id="categoryTaskDate" type="date">
+    <section id="categoryPage" class="hidden">
+      <h1 id="categoryHeading">Homework</h1>
+      <p class="muted" id="categoryDescription">Everything for this category, all in one place. ♡</p>
+      <div class="grid">
+        <div class="card">
+          <h2 id="addFormHeading">Add a task ✏️</h2>
+          <form id="categoryTaskForm">
+            <label for="categoryTaskTitle">Task name *</label>
+            <input id="categoryTaskTitle" maxlength="180" placeholder="What do you need to remember?" required>
+            <div class="form-grid">
+              <div><label for="categoryTaskDate">Due date</label><input id="categoryTaskDate" type="date"></div>
+              <div><label for="categoryTaskTime">Reminder time</label><input id="categoryTaskTime" type="time"></div>
             </div>
-            <div>
-              <label for="categoryTaskTime">Reminder time (optional)</label>
-              <input id="categoryTaskTime" type="time">
-            </div>
-          </div>
-
-          <label for="categoryTaskNotes">Notes (optional)</label>
-          <textarea
-            id="categoryTaskNotes"
-            rows="3"
-            placeholder="Add details or things to remember..."
-          ></textarea>
-
-          <button class="btn primary" id="categorySubmitButton" type="submit">
-            ＋ Add task
-          </button>
-        </form>
+            <label for="categoryTaskNotes">Notes</label>
+            <textarea id="categoryTaskNotes" rows="3" placeholder="Add details or things to remember..."></textarea>
+            <button class="btn primary" id="categorySubmitButton" type="submit">＋ Add task</button>
+          </form>
+        </div>
+        <div class="card"><h2 id="categoryListHeading">Your homework</h2><div id="categoryTasks"></div></div>
       </div>
+    </section>
 
-      <div class="card">
-        <h2 id="categoryListHeading">Your homework</h2>
-        <div id="categoryTasks"></div>
+    <section id="flashcardsPage" class="hidden">
+      <h1>Flashcards 🗂</h1>
+      <p class="muted">Paste cards, import a CSV/TXT/JSON file, or upload plain text documents.</p>
+      <div class="grid">
+        <div class="card">
+          <label for="flashcardInput">Cards — one per line: <code>Question | Answer</code></label>
+          <textarea id="flashcardInput" rows="8" placeholder="Photosynthesis | Process plants use to make food&#10;2+2 | 4"></textarea>
+          <input id="flashcardFile" type="file" accept=".txt,.csv,.json,text/plain,text/csv">
+          <button class="btn primary" id="loadFlashcards" type="button">Load cards</button>
+        </div>
+        <div class="card"><h2 id="flashcardCount">0 cards</h2><button class="btn flashcard" id="flashcardFace" type="button">Add cards to begin</button><div class="form-grid" style="margin-top:10px"><button class="btn" id="prevCard" type="button">← Previous</button><button class="btn primary" id="nextCard" type="button">Next →</button></div></div>
       </div>
+    </section>
+
+    <section id="quizPage" class="hidden">
+      <h1>Quick quiz 📝</h1>
+      <div class="grid">
+        <div class="card">
+          <label for="quizInput">Questions — <code>Question | Correct | Wrong1 | Wrong2</code></label>
+          <textarea id="quizInput" rows="8" placeholder="What color is the sky? | Blue | Red | Green"></textarea>
+          <button class="btn primary" id="loadQuiz" type="button">Start quiz</button>
+        </div>
+        <div class="card"><div id="quizArea" class="empty">No quiz loaded yet.</div></div>
+      </div>
+    </section>
+
+    <section id="musicPage" class="hidden">
+      <h1>Music corner ♫</h1>
+      <div class="grid">
+        <div class="card"><h2>Christmas tunes 🎄</h2><p class="muted">Generated in-browser: Jingle Bells and Deck the Halls.</p><div class="form-grid"><button class="btn primary" data-tune="jingle" type="button">Jingle Bells</button><button class="btn" data-tune="deck" type="button">Deck the Halls</button><button class="btn danger" id="stopMusic" type="button">Stop</button></div></div>
+        <div class="card"><h2>Your music</h2><input id="musicFile" type="file" accept="audio/*"><div id="musicPlayer" class="music-row"></div></div>
+      </div>
+    </section>
+
+    <section id="focusPage" class="hidden">
+      <h1>Focus & break ⏱</h1>
+      <div class="card" style="max-width:520px;margin:auto;text-align:center">
+        <div class="mode-row"><button class="btn primary" data-mode="25" type="button">Focus 25</button><button class="btn" data-mode="5" type="button">Break 5</button><button class="btn" data-mode="15" type="button">Break 15</button></div>
+        <div class="focus-ring"><div><div class="focus-time" id="focusTime">25:00</div><div class="muted" id="focusLabel">Ready to focus</div></div></div>
+        <button class="btn primary" id="focusToggle" type="button">Start</button><button class="btn" id="focusReset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section id="profilePage" class="hidden">
+      <h1>My profile ☺</h1>
+      <div class="grid">
+        <div class="card">
+          <div class="avatar" id="profileAvatar" style="width:100px;height:100px;margin:0 auto 12px">🐝</div>
+          <label for="profileName">Display name</label><input id="profileName" maxlength="40" placeholder="Your name">
+          <label for="profileFile">Profile picture</label><input id="profileFile" type="file" accept="image/*">
+          <button class="btn primary" id="saveProfile" type="button">Save profile</button>
+        </div>
+        <div class="card"><h2>My stats 📊</h2><p>Total tasks: <strong id="statTotal">0</strong></p><p>Completed: <strong id="statDone">0</strong></p><p>Current streak: <strong id="statStreak">0</strong></p><p>Bee coins: <strong id="statCoins">0</strong></p><h2>Background</h2><label for="customColor">Button / accent color</label><input id="customColor" type="color" value="#f3a8c3"><label for="backgroundFile">Background image</label><input id="backgroundFile" type="file" accept="image/*"><button class="btn" id="clearBackground" type="button">Clear background</button></div>
+      </div>
+    </section>
+
+    <section id="gamesPage" class="hidden">
+      <h1>Mini games 🎮</h1>
+      <div class="grid">
+        <div class="card"><h2>Memory match</h2><div class="game-grid" id="memoryGrid"></div><button class="btn" id="newMemory" type="button" style="display:block;margin:12px auto 0">New game</button></div>
+        <div class="card"><h2>Coin pop</h2><p class="muted">Tap the coin 10 times!</p><button class="btn primary" id="coinPop" type="button" style="display:block;margin:20px auto;width:100px;height:100px;border-radius:50%;font-size:44px">🪙</button><p id="coinPopCount" style="text-align:center">0 / 10</p></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="corner-todo" id="cornerTodo">
+    <div class="corner-head"><strong>Quick to-do 🐝</strong><button class="btn small" id="toggleQuick" type="button">—</button></div>
+    <div class="corner-body">
+      <div class="quick-row"><input id="quickInput" maxlength="140" placeholder="Add something..."><button class="btn primary" id="addQuick" type="button">＋</button></div>
+      <div class="quick-list" id="quickList"></div>
     </div>
-  </section>
-</main>
+  </aside>
 
-<footer>Made with ♡ · PlanBee</footer>
+  <div id="snow" class="snow"></div>
+  <div id="surpriseModal" class="modal hidden"><div class="modal-box"><h2>Merry Christmas! 🎄</h2><p>Surprise! You earned 25 Bee coins for opening your holiday gift. ♡</p><button class="btn primary" id="closeSurprise" type="button">Open gift</button></div></div>
+  <footer>Made with ♡ · PlanBee · Saved automatically</footer>
 
-<script>
-'use strict';
+  <script>
+  'use strict';
 
-const TASK_KEY = 'bibiPlansTasks_v2';
-const COLOR_KEY = 'bibiPlansColor_v2';
+  const TASK_KEY='bibiPlansTasks_v2', COLOR_KEY='bibiPlansColor_v2';
+  const categories=['Homework','Tests','Projects','Clubs','Things Due','Make-Up Tests'];
+  let tasks=[], currentPage='Home';
 
-const categories = [
-  'Homework',
-  'Tests',
-  'Projects',
-  'Clubs',
-  'Things Due',
-  'Make-Up Tests'
-];
-
-let tasks = [];
-let currentPage = 'Home';
-
-function loadTasks() {
-  try {
-    const saved = localStorage.getItem(TASK_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        return parsed.map(normalizeTask);
-      }
-    }
-
-    const old = localStorage.getItem('bibiTasks');
-    if (old) {
-      const parsed = JSON.parse(old);
-      if (Array.isArray(parsed)) {
-        const converted = parsed.map(normalizeTask);
-        localStorage.setItem(TASK_KEY, JSON.stringify(converted));
-        return converted;
-      }
-    }
-  } catch (error) {
-    console.error('Could not load saved tasks:', error);
+  const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+  function normalizeTask(task) {
+    const category=task.category||task.type||'Homework';
+    return {id:task.id||makeId(),title:task.title||task.name||task.task||'Untitled task',category:categories.includes(category)?category:'Homework',date:task.date||task.dueDate||task.due||'',time:task.time||task.reminderTime||'',notes:task.notes||task.description||'',done:Boolean(task.done||task.completed),reminded:Boolean(task.reminded)};
   }
-  return [];
-}
-
-function normalizeTask(task) {
-  const category = task.category || task.type || 'Homework';
-
-  return {
-    id: task.id || makeId(),
-    title: task.title || task.name || task.task || 'Untitled task',
-    category: categories.includes(category) ? category : 'Homework',
-    date: task.date || task.dueDate || task.due || '',
-    time: task.time || task.reminderTime || '',
-    notes: task.notes || task.description || '',
-    done: Boolean(task.done || task.completed),
-    reminded: Boolean(task.reminded)
-  };
-}
-
-function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2);
-}
-
-tasks = loadTasks();
-
-function saveTasks() {
-  try {
-    localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
-    return true;
-  } catch (error) {
-    console.error('Could not save tasks:', error);
-    alert('PlanBee could not save your task in this browser.');
-    return false;
-  }
-}
-
-function tintColor(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-
-  const mix = value => Math.round(value + (255 - value) * 0.88);
-
-  return '#' + [mix(r), mix(g), mix(b)]
-    .map(value => value.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-function setTheme(hex) {
-  if (!/^#[0-9a-f]{6}$/i.test(hex)) {
-    hex = '#f5c5d5';
-  }
-
-  document.documentElement.style.setProperty('--pink', hex);
-  document.documentElement.style.setProperty('--bg', tintColor(hex));
-  document.documentElement.style.setProperty('--card', '#fffdfc');
-
-  document.getElementById('customColor').value = hex;
-
-  try {
-    localStorage.setItem(COLOR_KEY, hex);
-  } catch (error) {
-    console.warn('Could not save color preference:', error);
-  }
-}
-
-document.getElementById('applyColor').addEventListener('click', () => {
-  setTheme(document.getElementById('customColor').value);
-});
-
-document.getElementById('resetColor').addEventListener('click', () => {
-  setTheme('#f5c5d5');
-});
-
-function showPage(page) {
-  currentPage = page;
-
-  document.getElementById('homePage')
-    .classList.toggle('hidden', page !== 'Home');
-
-  document.getElementById('categoryPage')
-    .classList.toggle('hidden', page === 'Home');
-
-  document.querySelectorAll('#nav button').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === page);
-  });
-
-  if (page !== 'Home') {
-    const singular =
-      page === 'Tests' || page === 'Make-Up Tests' ? 'test' :
-      page === 'Projects' ? 'project' :
-      page === 'Clubs' ? 'club' : 'task';
-
-    document.getElementById('categoryHeading').textContent = page;
-    document.getElementById('addFormHeading').textContent =
-      'Add a ' + singular + ' ✏️';
-    document.getElementById('categorySubmitButton').textContent =
-      '＋ Add ' + singular;
-    document.getElementById('categoryListHeading').textContent =
-      'Your ' + page.toLowerCase();
-  }
-
-  renderTasks();
-}
-
-document.getElementById('nav').addEventListener('click', event => {
-  const button = event.target.closest('button[data-page]');
-  if (button) showPage(button.dataset.page);
-});
-
-document.getElementById('categoryTaskForm')
-  .addEventListener('submit', event => {
-    event.preventDefault();
-
-    const titleInput = document.getElementById('categoryTaskTitle');
-    const title = titleInput.value.trim();
-
-    // Only the task name is required.
-    if (!title) {
-      titleInput.setCustomValidity('Please enter a task name.');
-      titleInput.reportValidity();
-      return;
-    }
-
-    titleInput.setCustomValidity('');
-
-    if (currentPage === 'Home') return;
-
-    const newTask = {
-      id: makeId(),
-      title: title,
-      category: currentPage,
-      date: document.getElementById('categoryTaskDate').value || '',
-      time: document.getElementById('categoryTaskTime').value || '',
-      notes: document.getElementById('categoryTaskNotes').value.trim(),
-      done: false,
-      reminded: false
-    };
-
-    tasks.push(newTask);
-
-    if (!saveTasks()) {
-      tasks.pop();
-      return;
-    }
-
-    // Clear the form and immediately display the new task.
-    event.target.reset();
-    renderTasks();
-  });
-
-document.getElementById('categoryTaskTitle')
-  .addEventListener('input', event => {
-    event.target.setCustomValidity('');
-  });
-
-function createTaskElement(task) {
-  const item = document.createElement('div');
-  item.className = 'task' + (task.done ? ' done' : '');
-
-  const checkbox = document.createElement('input');
-  checkbox.type = 'checkbox';
-  checkbox.checked = task.done;
-  checkbox.setAttribute('aria-label', 'Mark task complete');
-
-  checkbox.addEventListener('change', () => {
-    task.done = checkbox.checked;
-    saveTasks();
-    renderTasks();
-  });
-
-  const info = document.createElement('div');
-  info.className = 'task-info';
-
-  const title = document.createElement('div');
-  title.className = 'task-title';
-  title.textContent = task.title;
-  info.appendChild(title);
-
-  const meta = document.createElement('div');
-  meta.className = 'task-meta';
-  meta.textContent = task.date
-    ? 'Due: ' + task.date + (task.time ? ' · ' + task.time : '')
-    : 'No due date';
-  info.appendChild(meta);
-
-  const tag = document.createElement('span');
-  tag.className = 'tag';
-  tag.textContent = task.category;
-  info.appendChild(tag);
-
-  if (task.notes) {
-    const notes = document.createElement('div');
-    notes.className = 'task-meta';
-    notes.textContent = task.notes;
-    info.appendChild(notes);
-  }
-
-  const del = document.createElement('button');
-  del.className = 'delete';
-  del.type = 'button';
-  del.textContent = '×';
-  del.title = 'Delete task';
-  del.setAttribute('aria-label', 'Delete ' + task.title);
-
-  del.addEventListener('click', () => {
-    if (confirm('Delete this task?')) {
-      tasks = tasks.filter(savedTask => savedTask.id !== task.id);
-      saveTasks();
-      renderTasks();
-    }
-  });
-
-  item.append(checkbox, info, del);
-  return item;
-}
-
-function fillList(container, list) {
-  container.replaceChildren();
-
-  if (!list.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent = 'Nothing here yet! Enjoy the free space. ♡';
-    container.appendChild(empty);
-    return;
-  }
-
-  list.forEach(task => {
-    container.appendChild(createTaskElement(task));
-  });
-}
-
-function renderTasks() {
-  const unfinished = tasks.filter(task => !task.done);
-
-  const dated = unfinished
-    .filter(task => task.date)
-    .sort((a, b) =>
-      (a.date + a.time).localeCompare(b.date + b.time)
-    );
-
-  document.getElementById('totalCount').textContent = tasks.length;
-  document.getElementById('doneCount').textContent =
-    tasks.filter(task => task.done).length;
-  document.getElementById('upcomingCount').textContent = dated.length;
-
-  const homeList = dated.length ? dated : unfinished;
-  fillList(document.getElementById('homeTasks'), homeList.slice(0, 5));
-
-  if (currentPage !== 'Home') {
-    const categoryTasks = tasks
-      .filter(task => task.category === currentPage)
-      .sort((a, b) =>
-        (a.date || '9999').localeCompare(b.date || '9999')
-      );
-
-    fillList(
-      document.getElementById('categoryTasks'),
-      categoryTasks
-    );
-  }
-}
-
-function updateDate() {
-  document.getElementById('today').textContent =
-    new Date().toLocaleDateString(undefined, {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric'
-    });
-}
-
-function updateNotificationStatus() {
-  const status = document.getElementById('notifyStatus');
-  const button = document.getElementById('notifyButton');
-
-  if (!('Notification' in window)) {
-    status.textContent = 'This browser does not support notifications.';
-    button.disabled = true;
-  } else if (Notification.permission === 'granted') {
-    status.textContent = 'Notifications are enabled. ♡';
-    button.textContent = 'Notifications enabled';
-  } else if (Notification.permission === 'denied') {
-    status.textContent =
-      'Notifications are blocked in your browser settings.';
-  } else {
-    status.textContent = 'You can allow notifications when ready.';
-  }
-}
-
-document.getElementById('notifyButton')
-  .addEventListener('click', async () => {
-    if (!('Notification' in window)) {
-      updateNotificationStatus();
-      return;
-    }
-
+  function loadTasks() {
     try {
-      await Notification.requestPermission();
-    } catch (error) {
-      console.warn('Notification permission request failed:', error);
-    }
+      const saved=localStorage.getItem(TASK_KEY);
+      if(saved) { const parsed=JSON.parse(saved); if(Array.isArray(parsed)) return parsed.map(normalizeTask); }
+      const old=localStorage.getItem('bibiTasks');
+      if(old) { const parsed=JSON.parse(old); if(Array.isArray(parsed)) { const converted=parsed.map(normalizeTask); localStorage.setItem(TASK_KEY,JSON.stringify(converted)); return converted; } }
+    } catch(error) { console.error(error); }
+    return [];
+  }
+  tasks=loadTasks();
+  function saveTasks(){ try{localStorage.setItem(TASK_KEY,JSON.stringify(tasks));return true;}catch(error){console.error(error);alert('Could not save. Please check browser storage.');return false;} }
 
-    updateNotificationStatus();
-    checkReminders();
+  function tintColor(hex){
+    const n=parseInt(hex.slice(1),16), r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+    const mix=v=>Math.round(v+(255-v)*.88);
+    return '#'+[mix(r),mix(g),mix(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  function setTheme(hex){
+    if(!/^#[0-9a-f]{6}$/i.test(hex)) hex='#f3a8c3';
+    document.documentElement.style.setProperty('--pink',hex);
+    document.documentElement.style.setProperty('--bg',tintColor(hex));
+    document.getElementById('customColor').value=hex;
+    localStorage.setItem(COLOR_KEY,hex);
+  }
+  document.getElementById('themeButton').addEventListener('click',()=>showPage('Profile'));
+  document.getElementById('customColor').addEventListener('input',event=>setTheme(event.target.value));
+
+  function showPage(page){
+    currentPage=page;
+    const pages=['Home','Homework','Tests','Projects','Clubs','Things Due','Make-Up Tests'];
+    document.getElementById('homePage').classList.toggle('hidden',page==='Home'?false:true);
+    document.getElementById('categoryPage').classList.toggle('hidden',pages.includes(page)&&page!== 'Home'?false:true);
+    ['flashcards','quiz','music','focus','profile','games'].forEach(name=>{
+      document.getElementById(name+'Page').classList.toggle('hidden',page.toLowerCase()!==name);
+    });
+    document.querySelectorAll('#nav button').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
+    if(pages.includes(page)&&page!== 'Home'){
+      document.getElementById('categoryHeading').textContent=page;
+      document.getElementById('categoryDescription').textContent='Everything for '+page.toLowerCase()+', all in one place. ♡';
+      document.getElementById('categoryListHeading').textContent='Your '+page.toLowerCase();
+      document.getElementById('categorySubmitButton').textContent='＋ Add to '+page;
+    }
+    renderTasks();
+  }
+  document.getElementById('nav').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-page]');
+    if(button) showPage(button.dataset.page);
   });
 
-function checkReminders() {
-  if (!('Notification' in window) ||
-      Notification.permission !== 'granted') return;
+  document.getElementById('categoryTaskForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    const titleInput=document.getElementById('categoryTaskTitle');
+    const title=titleInput.value.trim();
+    if(!title){titleInput.setCustomValidity('Please enter a task name.');titleInput.reportValidity();return;}
+    titleInput.setCustomValidity('');
+    if(!categories.includes(currentPage)) return;
+    const newTask={id:makeId(),title,category:currentPage,date:document.getElementById('categoryTaskDate').value,time:document.getElementById('categoryTaskTime').value,notes:document.getElementById('categoryTaskNotes').value.trim(),done:false,reminded:false};
+    tasks.push(newTask); if(!saveTasks()){tasks.pop();return;} event.target.reset();renderTasks();
+  });
+  document.getElementById('categoryTaskTitle').addEventListener('input',event=>event.target.setCustomValidity(''));
 
-  const now = new Date();
+  function createTaskElement(task){
+    const item=document.createElement('div'); item.className='task'+(task.done?' done':'');
+    const checkbox=document.createElement('input'); checkbox.type='checkbox'; checkbox.checked=task.done;
+    checkbox.addEventListener('change',()=>{
+      task.done=checkbox.checked;
+      if(task.done) addCoins(5);
+      updateStreak(task.done);
+      saveTasks();renderTasks();
+    });
+    const info=document.createElement('div'); info.className='task-info';
+    const title=document.createElement('div'); title.className='task-title'; title.textContent=task.title;info.appendChild(title);
+    const meta=document.createElement('div');meta.className='task-meta';meta.textContent=task.date?'Due: '+task.date+(task.time?' · '+task.time:''):'No due date';info.appendChild(meta);
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=task.category;info.appendChild(tag);
+    if(task.notes){const notes=document.createElement('div');notes.className='task-meta';notes.textContent=task.notes;info.appendChild(notes);}
+    const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete task';
+    del.addEventListener('click',()=>{if(confirm('Delete this task?')){tasks=tasks.filter(saved=>saved.id!==task.id);saveTasks();renderTasks();}});
+    item.append(checkbox,info,del);return item;
+  }
+  function fillList(container,list){
+    container.replaceChildren();
+    if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nothing here yet! Enjoy the free space. ♡';container.appendChild(empty);return;}
+    list.forEach(task=>container.appendChild(createTaskElement(task)));
+  }
+  function renderTasks(){
+    const unfinished=tasks.filter(task=>!task.done);
+    const dated=unfinished.filter(task=>task.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    document.getElementById('totalCount').textContent=tasks.length;
+    document.getElementById('doneCount').textContent=tasks.filter(task=>task.done).length;
+    fillList(document.getElementById('homeTasks'),(dated.length?dated:unfinished).slice(0,5));
+    if(categories.includes(currentPage)){
+      fillList(document.getElementById('categoryTasks'),tasks.filter(task=>task.category===currentPage).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')));
+    }
+    document.getElementById('statTotal').textContent=tasks.length;
+    document.getElementById('statDone').textContent=tasks.filter(task=>task.done).length;
+  }
 
-  tasks.forEach(task => {
-    if (task.done || task.reminded || !task.date || !task.time) return;
+  function getCoins(){return Number(localStorage.getItem('planbeeCoins')||0);}
+  function addCoins(amount){localStorage.setItem('planbeeCoins',String(getCoins()+amount));updateStats();}
+  function updateStats(){
+    const coins=getCoins(),streak=getStreak();
+    document.getElementById('coinCount').textContent=coins;
+    document.getElementById('statCoins').textContent=coins;
+    document.getElementById('streakCount').textContent=streak;
+    document.getElementById('statStreak').textContent=streak;
+  }
+  function getStreak(){
+    try{return Number(localStorage.getItem('planbeeStreak')||0);}catch(error){return 0;}
+  }
+  function updateStreak(completed){
+    if(!completed) return;
+    const today=new Date().toISOString().slice(0,10),last=localStorage.getItem('planbeeLastDay');
+    if(last===today) return;
+    let streak=getStreak();
+    if(last){
+      const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+      streak=yesterday.toISOString().slice(0,10)===last?streak+1:1;
+    }else streak=1;
+    localStorage.setItem('planbeeStreak',String(streak));localStorage.setItem('planbeeLastDay',today);updateStats();
+  }
 
-    const due = new Date(task.date + 'T' + task.time);
-    if (Number.isNaN(due.getTime())) return;
+  function updateDate(){
+    document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  }
+  function updateNotificationStatus(){
+    const status=document.getElementById('notifyStatus'),button=document.getElementById('notifyButton');
+    if(!('Notification'in window)){status.textContent='Notifications are not supported in this browser.';button.disabled=true;}
+    else if(Notification.permission==='granted'){status.textContent='Notifications are enabled. ♡';button.textContent='Notifications enabled';}
+    else if(Notification.permission==='denied'){status.textContent='Notifications are blocked in browser settings.';}
+  }
+  document.getElementById('notifyButton').addEventListener('click',async()=>{
+    if(!('Notification'in window)) return;
+    await Notification.requestPermission();updateNotificationStatus();checkReminders();
+  });
+  function checkReminders(){
+    if(!('Notification'in window)||Notification.permission!=='granted') return;
+    const now=new Date();
+    tasks.forEach(task=>{
+      if(task.done||task.reminded||!task.date||!task.time)return;
+      const due=new Date(task.date+'T'+task.time),difference=now-due;
+      if(difference>=0&&difference<60000){new Notification('PlanBee reminder ♡',{body:task.title+' · '+task.category});task.reminded=true;saveTasks();}
+    });
+  }
 
-    const difference = now.getTime() - due.getTime();
+  const quickKey='planbeeQuickTodos';
+  let quickTodos=[];
+  try{quickTodos=JSON.parse(localStorage.getItem(quickKey)||'[]');if(!Array.isArray(quickTodos))quickTodos=[];}catch(error){quickTodos=[];}
+  function saveQuick(){localStorage.setItem(quickKey,JSON.stringify(quickTodos));renderQuick();}
+  function renderQuick(){
+    const list=document.getElementById('quickList');list.replaceChildren();
+    if(!quickTodos.length){list.innerHTML='<div class="empty" style="padding:8px">No quick tasks</div>';return;}
+    quickTodos.forEach(todo=>{
+      const row=document.createElement('div');row.className='quick-item'+(todo.done?' done':'');
+      const check=document.createElement('input');check.type='checkbox';check.checked=todo.done;
+      check.addEventListener('change',()=>{todo.done=check.checked;saveQuick();});
+      const text=document.createElement('span');text.textContent=todo.text;
+      const del=document.createElement('button');del.className='delete';del.textContent='×';
+      del.addEventListener('click',()=>{quickTodos=quickTodos.filter(item=>item.id!==todo.id);saveQuick();});
+      row.append(check,text,del);list.appendChild(row);
+    });
+  }
+  document.getElementById('addQuick').addEventListener('click',()=>{
+    const input=document.getElementById('quickInput'),text=input.value.trim();if(!text)return;
+    quickTodos.push({id:makeId(),text,done:false});input.value='';saveQuick();
+  });
+  document.getElementById('quickInput').addEventListener('keydown',event=>{if(event.key==='Enter')document.getElementById('addQuick').click();});
+  document.getElementById('toggleQuick').addEventListener('click',()=>{
+    const aside=document.getElementById('cornerTodo');aside.classList.toggle('closed');
+    document.getElementById('toggleQuick').textContent=aside.classList.contains('closed')?'＋':'—';
+  });
 
-    if (difference >= 0 && difference < 60000) {
-      try {
-        new Notification('PlanBee reminder ♡', {
-          body: task.title + ' · ' + task.category
-        });
+  let flashcards=[],flashcardIndex=0,cardShowingQuestion=true;
+  function parseFlashcards(text){
+    const result=[];
+    text.split(/\r?\n/).forEach(line=>{
+      if(!line.trim())return;
+      let parts=line.includes('|')?line.split('|'):line.includes('\t')?line.split('\t'):null;
+      if(parts&&parts.length>=2)result.push({q:parts[0].trim(),a:parts.slice(1).join('|').trim()});
+    });
+    return result;
+  }
+  document.getElementById('flashcardFile').addEventListener('change',async event=>{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>2*1024*1024){alert('Please choose a document smaller than 2 MB.');return;}
+    const text=await file.text();
+    if(file.name.toLowerCase().endsWith('.json')){
+      try{const data=JSON.parse(text);flashcards=Array.isArray(data)?data.map(item=>({q:item.question||item.q||item.front||'',a:item.answer||item.a||item.back||'' })).filter(card=>card.q&&card.a):[];}catch(error){flashcards=[];}
+    }else flashcards=parseFlashcards(text);
+    flashcardIndex=0;cardShowingQuestion=true;renderCard();
+  });
+  document.getElementById('loadFlashcards').addEventListener('click',()=>{
+    flashcards=parseFlashcards(document.getElementById('flashcardInput').value);
+    flashcardIndex=0;cardShowingQuestion=true;renderCard();
+  });
+  function renderCard(){
+    document.getElementById('flashcardCount').textContent=flashcards.length+' card'+(flashcards.length===1?'':'s');
+    const face=document.getElementById('flashcardFace');
+    if(!flashcards.length){face.textContent='Add cards to begin';return;}
+    face.textContent=cardShowingQuestion?'Q: '+flashcards[flashcardIndex].q:'A: '+flashcards[flashcardIndex].a;
+  }
+  document.getElementById('flashcardFace').addEventListener('click',()=>{if(flashcards.length){cardShowingQuestion=!cardShowingQuestion;renderCard();}});
+  document.getElementById('nextCard').addEventListener('click',()=>{if(flashcards.length){flashcardIndex=(flashcardIndex+1)%flashcards.length;cardShowingQuestion=true;renderCard();}});
+  document.getElementById('prevCard').addEventListener('click',()=>{if(flashcards.length){flashcardIndex=(flashcardIndex-1+flashcards.length)%flashcards.length;cardShowingQuestion=true;renderCard();}});
 
-        task.reminded = true;
-        saveTasks();
-      } catch (error) {
-        console.warn('Could not show notification:', error);
+  let quiz=[],quizIndex=0,quizScore=0;
+  document.getElementById('loadQuiz').addEventListener('click',()=>{
+    quiz=document.getElementById('quizInput').value.split(/\r?\n/).map(line=>{
+      const parts=line.includes('|')?line.split('|').map(value=>value.trim()):[];
+      return parts.length>=2?{q:parts[0],answers:parts.slice(1),correct:parts[1]}:null;
+    }).filter(Boolean);
+    quizIndex=0;quizScore=0;renderQuiz();
+  });
+  function renderQuiz(){
+    const area=document.getElementById('quizArea');
+    if(!quiz.length){area.textContent='No valid questions found.';return;}
+    if(quizIndex>=quiz.length){area.innerHTML='<h2>Quiz complete! 🎉</h2><p>You scored '+quizScore+' / '+quiz.length+'</p>';addCoins(quizScore*2);return;}
+    const item=quiz[quizIndex],answers=[...item.answers].sort(()=>Math.random()-0.5);
+    area.innerHTML='<h2>'+item.q+'</h2>';
+    answers.forEach(answer=>{
+      const button=document.createElement('button');button.className='btn';button.style.margin='5px';button.textContent=answer;
+      button.addEventListener('click',()=>{if(answer===item.correct){quizScore++;}quizIndex++;renderQuiz();});
+      area.appendChild(button);
+    });
+  }
+
+  let audioContext=null, musicNodes=[];
+  function stopMusic(){musicNodes.forEach(node=>{try{node.stop();}catch(error){}});musicNodes=[];}
+  document.getElementById('stopMusic').addEventListener('click',stopMusic);
+  function playTune(name){
+    stopMusic();audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+    const jingle=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,698,659,659,659,659,587,587,659,587,784];
+    const deck=[392,392,440,392,523,493,392,392,440,392,587,523,392,392,784,659,523,493,440,349,349,659,659,523,493,440];
+    const notes=name==='jingle'?jingle:deck;let time=audioContext.currentTime;
+    notes.forEach((frequency,index)=>{
+      const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+      oscillator.type='triangle';oscillator.frequency.value=frequency;
+      gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.12,time+.02);gain.gain.exponentialRampToValueAtTime(.0001,time+.28);
+      oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(time);oscillator.stop(time+.3);
+      musicNodes.push(oscillator);time+=.32;
+    });
+  }
+  document.querySelectorAll('[data-tune]').forEach(button=>button.addEventListener('click',()=>playTune(button.dataset.tune)));
+  document.getElementById('musicFile').addEventListener('change',event=>{
+    const file=event.target.files[0];if(!file)return;
+    const url=URL.createObjectURL(file),player=document.createElement('audio');player.controls=true;player.src=url;
+    const box=document.getElementById('musicPlayer');box.replaceChildren(player);
+  });
+
+  let focusSeconds=25*60,focusTimer=null,focusRunning=false;
+  function renderFocus(){const minutes=Math.floor(focusSeconds/60),seconds=focusSeconds%60;document.getElementById('focusTime').textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+  document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+    clearInterval(focusTimer);focusRunning=false;focusSeconds=Number(button.dataset.mode)*60;
+    document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent=Number(button.dataset.mode)===25?'Ready to focus':'Ready to break';renderFocus();
+  }));
+  document.getElementById('focusToggle').addEventListener('click',()=>{
+    if(focusRunning){clearInterval(focusTimer);focusRunning=false;document.getElementById('focusToggle').textContent='Resume';return;}
+    focusRunning=true;document.getElementById('focusToggle').textContent='Pause';document.getElementById('focusLabel').textContent='Stay with it!';
+    focusTimer=setInterval(()=>{focusSeconds--;renderFocus();if(focusSeconds<=0){clearInterval(focusTimer);focusRunning=false;document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent='Time! ♡';if('Notification'in window&&Notification.permission==='granted')new Notification('PlanBee timer',{body:'Timer complete!'});}},1000);
+  });
+  document.getElementById('focusReset').addEventListener('click',()=>{clearInterval(focusTimer);focusRunning=false;focusSeconds=25*60;renderFocus();document.getElementById('focusToggle').textContent='Start';document.getElementById('focusLabel').textContent='Ready to focus';});
+
+  const dares=['Stretch for 30 seconds','Tell a joke','Take 10 deep breaths','Drink some water','Walk around the room','Name 5 things you can see','Do 10 gentle jumps'];
+  document.getElementById('dareButton').addEventListener('click',()=>{document.getElementById('dareText').textContent=dares[Math.floor(Math.random()*dares.length)];});
+
+  function loadProfile(){
+    const name=localStorage.getItem('planbeeName')||'';
+    document.getElementById('profileName').value=name;
+    if(name)document.getElementById('welcomeTitle').textContent='Welcome, '+name+'! 🌷';
+    const picture=localStorage.getItem('planbeeAvatar');
+    if(picture)applyAvatar(picture);
+  }
+  function applyAvatar(source){
+    ['headerAvatar','profileAvatar'].forEach(id=>{const element=document.getElementById(id);element.style.backgroundImage='url('+source+')';element.textContent='';});
+  }
+  document.getElementById('profileFile').addEventListener('change',event=>{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>2*1024*1024){alert('Please choose an image smaller than 2 MB.');return;}
+    const reader=new FileReader();reader.onload=()=>{localStorage.setItem('planbeeAvatar',reader.result);applyAvatar(reader.result);};reader.readAsDataURL(file);
+  });
+  document.getElementById('saveProfile').addEventListener('click',()=>{
+    const name=document.getElementById('profileName').value.trim();localStorage.setItem('planbeeName',name);
+    document.getElementById('welcomeTitle').textContent=name?'Welcome, '+name+'! 🌷':'Welcome to PlanBee! 🌷';
+  });
+  document.getElementById('backgroundFile').addEventListener('change',event=>{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>3*1024*1024){alert('Please choose an image smaller than 3 MB.');return;}
+    const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage='url('+reader.result+')';localStorage.setItem('planbeeBackground',reader.result);};reader.readAsDataURL(file);
+  });
+  document.getElementById('clearBackground').addEventListener('click',()=>{document.body.style.backgroundImage='';localStorage.removeItem('planbeeBackground');});
+
+  function createSnow(){
+    const box=document.getElementById('snow');box.replaceChildren();
+    for(let i=0;i<30;i++){const flake=document.createElement('span');flake.className='flake';flake.textContent=i%3?'•':'❄';flake.style.left=Math.random()*100+'%';flake.style.fontSize=(8+Math.random()*14)+'px';flake.style.animationDuration=(7+Math.random()*10)+'s';flake.style.animationDelay=(-Math.random()*12)+'s';box.appendChild(flake);}
+  }
+  function setupWinter(){
+    const now=new Date(), winterEnd=new Date('2027-01-01T00:00:00');
+    if(now<winterEnd){
+      document.body.classList.add('christmas');createSnow();
+      const christmas=new Date(now.getFullYear(),11,25);
+      if(now.toLocaleDateString()===christmas.toLocaleDateString()){
+        const key='planbeeChristmas2026';
+        if(!localStorage.getItem(key)){document.getElementById('surpriseModal').classList.remove('hidden');}
       }
+    }else{
+      document.getElementById('snow').remove();document.body.classList.remove('christmas');
+      document.getElementById('countdown').textContent='Winter collection ended';
+      document.getElementById('winterNote').textContent='The winter theme has been removed.';
     }
+    const diff=winterEnd-now;
+    if(diff>0){const days=Math.max(0,Math.ceil(diff/86400000));document.getElementById('countdown').textContent=days+' days until January 1, 2027';}
+  }
+  document.getElementById('closeSurprise').addEventListener('click',()=>{
+    localStorage.setItem('planbeeChristmas2026','claimed');document.getElementById('surpriseModal').classList.add('hidden');addCoins(25);
   });
-}
 
-try {
-  setTheme(localStorage.getItem(COLOR_KEY) || '#f5c5d5');
-} catch (error) {
-  setTheme('#f5c5d5');
-}
+  document.getElementById('clearAnger').addEventListener('click',()=>{
+    const box=document.getElementById('angerText');box.value='';box.placeholder='Breathe in... breathe out. Released. ♡';
+  });
 
-updateDate();
-renderTasks();
-updateNotificationStatus();
-checkReminders();
-setInterval(checkReminders, 15000);
-</script>
+  function newMemory(){
+    const symbols=['🐝','🌸','⭐','🍓','❄️','🌙','🎀','🍀'],cards=[...symbols,...symbols].sort(()=>Math.random()-0.5);
+    const grid=document.getElementById('memoryGrid');grid.replaceChildren();let open=[],matched=0;
+    cards.forEach(symbol=>{
+      const tile=document.createElement('button');tile.className='game-tile';tile.textContent='?';
+      tile.addEventListener('click',()=>{
+        if(tile.textContent!=='?'||open.length===2)return;
+        tile.textContent=symbol;open.push({tile,symbol});
+        if(open.length===2){
+          if(open[0].symbol===open[1].symbol){matched++;open=[];if(matched===symbols.length)addCoins(10);}
+          else setTimeout(()=>{open.forEach(entry=>entry.tile.textContent='?');open=[];},700);
+        }
+      });
+      grid.appendChild(tile);
+    });
+  }
+  document.getElementById('newMemory').addEventListener('click',newMemory);
+  let coinPops=0;
+  document.getElementById('coinPop').addEventListener('click',()=>{
+    coinPops++;document.getElementById('coinPopCount').textContent=Math.min(coinPops,10)+' / 10';
+    if(coinPops===10){addCoins(5);coinPops=0;setTimeout(()=>document.getElementById('coinPopCount').textContent='0 / 10',900);}
+  });
+
+  try{
+    setTheme(localStorage.getItem(COLOR_KEY)||'#f3a8c3');
+    const background=localStorage.getItem('planbeeBackground');if(background)document.body.style.backgroundImage='url('+background+')';
+  }catch(error){setTheme('#f3a8c3');}
+  updateDate();renderTasks();renderQuick();updateNotificationStatus();checkReminders();updateStats();loadProfile();setupWinter();newMemory();
+  setInterval(checkReminders,15000);
+  </script>
 </body>
 </html>
